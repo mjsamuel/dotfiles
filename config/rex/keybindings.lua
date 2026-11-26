@@ -63,6 +63,9 @@ bind("prefix/f", enter_mode("float"))
 bind("float/f", "pane.float")
 bind("float/m", "pane.minimize_floating")
 
+-- Tabs -----------------------------------------------------------------------
+bind({ "prefix/,", "alt+," }, "client.tab.rename")
+
 -- Popups ---------------------------------------------------------------------
 utils.define_popup("notarizer", { "notarizer" })
 
