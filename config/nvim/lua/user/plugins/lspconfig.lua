@@ -17,7 +17,7 @@ local packages = {
   "marksman",
   "pyright",
   "tailwindcss-language-server",
-  "typescript-language-server",
+  "tsc",
   "yaml-language-server",
   -- formatters
   "black",
