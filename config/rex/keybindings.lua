@@ -66,6 +66,33 @@ bind("float/m", "pane.minimize_floating")
 -- Tabs -----------------------------------------------------------------------
 bind({ "prefix/,", "alt+," }, "client.tab.rename")
 
+-- cmd+1..9 jump to tabs within the current session rather than across every
+-- session in the sidebar. cmd+9 goes to the session's last tab.
+rex.action({
+  name = "session_tab_goto",
+  title = "Go to Tab in Session",
+  category = "Tab",
+  args = { index = "integer" },
+  run = function(ctx, args)
+    local view = rex.session.view({ session_id = ctx.session_id })
+    local windows = view and view.windows or {}
+    local index = args.index < 0 and #windows + args.index + 1 or args.index
+    local window = windows[index]
+    if not window then
+      return true
+    end
+    rex.client.queue("session.select", {
+      session_id = ctx.session_id,
+      window_id = window.window_id,
+    })
+    return true
+  end,
+})
+
+for n = 1, 9 do
+  bind("cmd+[Digit" .. n .. "]", "session_tab_goto", { index = n == 9 and -1 or n })
+end
+
 -- Popups ---------------------------------------------------------------------
 utils.define_popup("notarizer", { "notarizer" })
 
