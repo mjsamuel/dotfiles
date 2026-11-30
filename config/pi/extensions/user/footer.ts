@@ -8,6 +8,7 @@ import {
 } from "@earendil-works/pi-coding-agent";
 import type { EditorTheme, TUI } from "@earendil-works/pi-tui";
 import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
+import { renderStashBorder } from "./prompt-stash.ts";
 
 type ModelColor = { pattern: RegExp; dark: string; light: string; fallback: ThemeColor };
 
@@ -108,6 +109,11 @@ export default function footer(pi: ExtensionAPI) {
         // border immediately before each render.
         this.borderColor = (text) => ctx.ui.theme.fg("dim", text);
         return super.render(width);
+      }
+
+      protected renderTopBorder(width: number, hiddenLineCount: number): string {
+        return renderStashBorder(width, ctx.ui.theme, this.borderColor, hiddenLineCount)
+          ?? super.renderTopBorder(width, hiddenLineCount);
       }
     }
 
