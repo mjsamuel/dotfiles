@@ -1,14 +1,16 @@
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { stripVTControlCharacters } from "node:util";
 import { join } from "node:path";
 import { after, test } from "node:test";
-import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import type { ExtensionAPI, ExtensionContext, Theme } from "@earendil-works/pi-coding-agent";
+import { visibleWidth } from "@earendil-works/pi-tui";
 
 const stateHome = mkdtempSync(join(tmpdir(), "pi-prompt-stash-"));
 const previousStateHome = process.env.XDG_STATE_HOME;
 process.env.XDG_STATE_HOME = stateHome;
-const { registerPromptStash } = await import("../extensions/user/prompt-stash.ts");
+const { registerPromptStash, renderStashBorder } = await import("../extensions/user/prompt-stash.ts");
 if (previousStateHome === undefined) delete process.env.XDG_STATE_HOME;
 else process.env.XDG_STATE_HOME = previousStateHome;
 after(() => rmSync(stateHome, { recursive: true, force: true }));
@@ -80,5 +82,46 @@ test("failed persistence keeps the draft and reports an error", () => {
     assert.match(editor.notifications[0], /Could not update prompt stash:/);
   } finally {
     rmSync(stashPath, { recursive: true });
+  }
+});
+
+const theme = { italic: (text: string) => text } as unknown as Theme;
+const border = (width: number, hidden = 0) =>
+  renderStashBorder(width, theme, (text: string) => text, hidden);
+
+test("the editor border is unchanged without a stash", () => {
+  assert.equal(border(80), undefined);
+});
+
+test("the editor border previews the stash on one line", () => {
+  setup("Fix the\n  flaky   test").press();
+  try {
+    assert.equal(border(40), "─ Stash: Fix the flaky test ────────────");
+  } finally {
+    setup().press();
+  }
+  assert.equal(border(40), undefined);
+});
+
+test("long stashes are truncated to the border width", () => {
+  setup("A very long stashed prompt ".repeat(10)).press();
+  try {
+    for (const width of [20, 40, 80]) {
+      const line = stripVTControlCharacters(border(width)!);
+      assert.equal(visibleWidth(line), width);
+      assert.match(line, /^─ Stash: A very.*… ───$/);
+    }
+    assert.equal(border(5), undefined);
+  } finally {
+    setup().press();
+  }
+});
+
+test("the scroll indicator is kept alongside the stash", () => {
+  setup("draft").press();
+  try {
+    assert.equal(border(40, 3), "─ Stash: draft ─────────────── ↑ 3 more ");
+  } finally {
+    setup().press();
   }
 });
