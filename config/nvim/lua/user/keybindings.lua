@@ -33,12 +33,10 @@ command.set("Diff", function()
   require("gitsigns").diffthis(nil, { vertical = true }, function() end)
 end, { nargs = 0 })
 command.set("Github", function(args)
-  local opts = {}
+  local opts = { what = "permalink" }
   if args.range > 0 then
-    opts = {
-      line_start = args.line1,
-      line_end = args.line2,
-    }
+    opts.line_start = args.line1
+    opts.line_end = args.line2
   end
   require("snacks").gitbrowse.open(opts)
 end, { nargs = 0, range = true })
