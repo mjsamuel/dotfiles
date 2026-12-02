@@ -5,12 +5,15 @@
     "callFlow": false
   },
   "diffOptions": {
-    "diffStyle": "split",
+    "diffStyle": "unified",
     "defaultDiffType": "since-base",
     "hideWhitespace": true,
     "diffIndicators": "bars",
     "overflow": "wrap",
     "lineBgIntensity": "subtle",
     "lineDiffType": "word-alt"
+  },
+  "displayOptions": {
+    "inputMethod": "pinpoint"
   }
 }
