@@ -1,27 +1,26 @@
 homebrew_installed_packages:
-  - bat # prettier 'cat'
+  - bat
   - oven-sh/bun/bun
-  - coreutils # those that come with macOS are outdated
+  - coreutils
   - direnv
-  - eza # prettier 'ls'
-  - fd # faster 'find'
+  - eza
+  - fd
   - ffmpeg
-  - fnm # node version manager
-  - fzf # fuzzy finder
-  - gh # GitHub CLI
+  - fnm
+  - fzf
+  - gh
   - git
   - gnu-tar
   - imagemagick
-  - jq # json formatter & other utils
-  - lazygit # git gui
+  - jq
+  - lazygit
   - luarocks
-  - neofetch
-  - newsboat # rss reader
+  - newsboat
   - pi-coding-agent
   - pnpm
-  - ripgrep # faster grep
+  - ripgrep
   - rsync
-  - scroll-reverser # different scroll directions for mouse and trackpad
+  - scroll-reverser
   - tree-sitter-cli
   - yt-dlp
   - zsh
@@ -36,7 +35,7 @@ homebrew_cask_apps:
   - { name: helium-browser, install_options: [adopt] }
   - { name: iina, install_options: [adopt] }
   - { name: tailscale, install_options: [adopt] }
-  - { name: thaw, install_options: [adopt] } # menu bar manager
+  - { name: thaw, install_options: [adopt] }
   - { name: transmission, install_options: [adopt] }
   - { name: typewhisper/tap/typewhisper, install_options: [adopt] }
   - { name: visual-studio-code, install_options: [adopt] }
@@ -88,7 +87,7 @@ apt_installed_packages:
   - direnv
   - fd-find
   - ffmpeg
-  - gh # GitHub CLI
+  - gh
   - git
   - imagemagick
   - iputils-ping

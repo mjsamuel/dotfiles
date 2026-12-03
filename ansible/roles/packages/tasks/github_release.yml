@@ -44,7 +44,6 @@
         - not _download.failed
         - not (pkg.install_bundle | default(false))
 
-    # Some executables load resources shipped beside them in the release archive.
     - name: "{{ pkg.binary }} - install bundle"
       copy:
         src: "{{ _found.files[0].path | dirname }}/"
@@ -67,7 +66,6 @@
         - pkg.install_bundle | default(false)
   when: pkg.archive_type | default('tar') == 'tar'
 
-# tree-sitter ships as a raw .gz (not a tarball)
 - block:
     - name: "{{ pkg.binary }} - download gz"
       get_url:

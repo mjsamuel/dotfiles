@@ -34,8 +34,6 @@
   become: yes
   when: clone is changed
 
-# Private repo, so this needs GitHub auth (`gh auth login && gh auth setup-git`).
-# update: no avoids clobbering local work in the checkout.
 - name: clone review.nvim
   git:
     repo: https://github.com/mjsamuel/review.nvim
