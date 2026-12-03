@@ -1,6 +1,6 @@
 ---
 name: rex-subagents
-description: Spin up subagents as pi sessions in visible Rex panes so the user can watch and steer them. Use when running inside Rex ($REX_BLOCK is set) and a task benefits from parallel or delegated agent work, or when the user asks for subagents/helpers/workers.
+description: Spin up subagents as pi sessions in visible Rex panes. Use when running inside Rex ($REX_BLOCK is set) and a task benefits from parallel or delegated agent work, or when the user asks for subagents/helpers/workers.
 ---
 
 # Subagents via Rex panes
