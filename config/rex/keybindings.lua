@@ -96,7 +96,7 @@ end
 -- Popups ---------------------------------------------------------------------
 utils.define_popup("notarizer", { "notarizer" })
 
-bind("alt+shift+s", "sessionizer")
+bind("alt+s", "sessionizer")
 
 -- Misc -----------------------------------------------------------------------
 bind("cmd+s", "client.sidebar.toggle")
