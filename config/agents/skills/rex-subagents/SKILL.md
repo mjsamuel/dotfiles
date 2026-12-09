@@ -1,9 +1,9 @@
 ---
 name: rex-subagents
-description: Spin up subagents as pi sessions in visible Rex panes. Use when running inside Rex ($REX_BLOCK is set) and a task benefits from parallel or delegated agent work, or when the user asks for subagents/helpers/workers.
+description: Spin up subagents as pi sessions in minimized Rex floating panes. Use when running inside Rex ($REX_BLOCK is set) and a task benefits from parallel or delegated agent work, or when the user asks for subagents/helpers/workers.
 ---
 
-# Subagents via Rex panes
+# Subagents via minimized Rex floats
 
 Only use this when `$REX_BLOCK` is set. Otherwise do the work yourself (or use whatever other subagent mechanism exists). Load the `rex` skill for anything beyond the commands below.
 
@@ -23,18 +23,26 @@ EOF
 
 Replace `RESULT_PATH` with the absolute path `$run/<name>/result.md`. Keep tasks independent; never let two subagents edit the same files (use separate worktrees/branches if they must write code).
 
-## 2. Launch each in a pane
+## 2. Launch each in a minimized float
 
-Interactive `pi`, so the user can watch and intervene:
+Interactive `pi` in its own floating layer, minimized straight away so it stays out of the way; the user can restore it to watch or intervene. Rex can't create a layer already minimized, so it's two calls (it may flash briefly):
 
 ```sh
-rex split -b "$REX_BLOCK" --split=right --focus=false --label "agent:research-auth" \
-  -c "$PWD" --json -- pi @"$run/research-auth/task.md" "Do the task in the attached file."
+name=research-auth
+args=$(jq -n --arg cwd "$PWD" --arg task "$run/$name/task.md" --arg label "agent:$name" '{
+  bounds: [0.1, 0.1, 0.8, 0.8], focus: false,
+  layout: {block: {flavor: "com.superlogical.terminal.shell", label: $label,
+    options: {cwd: $cwd, command: ["pi", ("@" + $task), "Do the task in the attached file."]}}}}')
+out=$(rex api call -s "$REX_BLOCK" session.new_layer "$args")
+layer=$(jq -r .layer_id <<<"$out"); block=$(jq -r '.block_ids[0]' <<<"$out")
+rex api call -s "$REX_BLOCK" session.set_layer_state \
+  "$(jq -n --arg l "$layer" '{layer_id: $l, state: "minimized"}')"
 ```
 
-- Save `.block_ids[0]` per subagent.
-- For more than ~2 agents, split subsequent panes off the previous agent's block (`-b "$prev" --split=below`) to stack them, or put them in their own tab: `rex window new Agents --focus=false --json -- pi ...`.
-- Pick a model/thinking with `--model`/`--thinking` if the task is cheap or hard.
+- Save `layer` and `block` per subagent.
+- Pick a model/thinking by adding `"--model", "..."` / `"--thinking", "..."` to `command` if the task is cheap or hard.
+- Minimized blocks keep running; `rex capture`, `rex send` etc. work on them as normal.
+- To show one to the user: `session.set_layer_state` with `{layer_id, state: "normal", focus: true}`.
 
 ## 3. Wait for results
 
@@ -49,4 +57,4 @@ Check progress or diagnose a stuck agent with `rex capture -b "$block" --trim | 
 ## 4. Wrap up
 
 - Read every `result.md`, verify claims that matter, and synthesise for the user.
-- Leave panes open (the user may want to inspect them) unless asked to clean up; then `rex block close` / `ctrl+c` them.
+- Leave the floats open (the user may want to inspect them) unless asked to clean up; then `rex api call -s "$REX_BLOCK" session.close_layer "$(jq -n --arg l "$layer" '{layer_id: $l}')"`.
