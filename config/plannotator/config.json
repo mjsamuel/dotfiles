@@ -15,5 +15,50 @@
   },
   "displayOptions": {
     "inputMethod": "pinpoint"
-  }
+  },
+  "inboxTool": {
+    "pi": true
+  },
+  "inboxNotifications": {
+    "allowedOrigin": "http://localhost:59274",
+    "enabled": true,
+    "dismissed": false
+  },
+  "favicon": "yellow",
+  "inboxRows": [
+    "smallNames"
+  ],
+  "inboxRowsRev": 5,
+  "inboxRowsDefaults": 2,
+  "inboxRowsPrev": [
+    "roomy",
+    "previewTwo",
+    "marksThreads",
+    "marksProjects",
+    "repoLogo"
+  ],
+  "inboxRowsBy": null,
+  "autoUpdate": true,
+  "inboxSidebar": {
+    "top": [
+      "search",
+      "new-message",
+      "inbox",
+      "drafts",
+      "board",
+      "scheduled",
+      "artifacts",
+      "reviews"
+    ],
+    "bottom": [
+      "copy-prompt",
+      "usage",
+      "settings"
+    ],
+    "hidden": [
+      "copy-prompt"
+    ],
+    "v": 2
+  },
+  "inboxSidebarRev": 1
 }

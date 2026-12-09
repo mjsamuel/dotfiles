@@ -2,16 +2,20 @@ drafts/
 feedback/
 guides/
 history/
+inbox/
 migrations/
 review-progress/
 semantic-diff/
 sessions/
 update-notes/
+usage/
 vendor/
 
 install-flags.json
 install-prefs
+launch-switch.json
+ping.json
+state.json
 update-result.json
 update-state.json
 update.log
-ping.json
