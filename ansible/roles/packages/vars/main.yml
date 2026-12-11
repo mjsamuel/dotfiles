@@ -33,11 +33,11 @@ homebrew_cask_apps:
   - { name: font-jetbrains-mono-nerd-font, install_options: [adopt] }
   - { name: ghostty, install_options: [adopt] }
   - { name: helium-browser, install_options: [adopt] }
+  - { name: anomalyco/tap/hex, install_options: [adopt] }
   - { name: iina, install_options: [adopt] }
   - { name: tailscale, install_options: [adopt] }
   - { name: thaw, install_options: [adopt] }
   - { name: transmission, install_options: [adopt] }
-  - { name: typewhisper/tap/typewhisper, install_options: [adopt] }
   - { name: visual-studio-code, install_options: [adopt] }
   - { name: zen, install_options: [adopt] }
 
