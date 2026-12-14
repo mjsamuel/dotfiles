@@ -7,6 +7,7 @@ import modelUsage from "./model-usage";
 import piDocumentation from "./pi-documentation";
 import { registerPromptStash } from "./prompt-stash";
 import { registerSlashCommandGuard } from "./slash-command-guard";
+import tangent from "./tangent";
 import turnTiming from "./turn-timing";
 import workingIndicator from "./working-indicator";
 
@@ -19,6 +20,7 @@ export default function user(pi: ExtensionAPI) {
   modelUsage(pi);
   piDocumentation(pi);
   registerPromptStash(pi);
+  tangent(pi);
   workingIndicator(pi);
   turnTiming(pi);
 }

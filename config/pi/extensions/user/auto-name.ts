@@ -41,6 +41,28 @@ export function titleRequest(prompt: string): string {
     "Write the title for the session that starts with the message above.";
 }
 
+export function generateTitle(ctx: ExtensionContext, signal: AbortSignal, systemPrompt: string, prompt: string) {
+  const models = ctx.modelRegistry.getAvailable();
+  const model = latestHaiku(models) ?? latestLuna(models);
+  if (!model) throw new Error("No authenticated Haiku or Luna model is available. Use /login anthropic or /login openai-codex.");
+
+  return ctx.modelRegistry.streamSimple(model, {
+    systemPrompt,
+    messages: [{ role: "user", content: prompt, timestamp: Date.now() }],
+  }, {
+    signal,
+    maxTokens: 128,
+    // Reasoning models (Luna) reject requests without a supported reasoning level.
+    ...(model.reasoning ? { reasoning: "low" as const } : {}),
+  }).result().then((response) => {
+    if (signal.aborted) return "";
+    if (response.stopReason !== "stop") throw new Error(response.errorMessage ?? `${model.name} did not return a complete title.`);
+    return cleanSessionName(response.content
+      .filter((block) => block.type === "text")
+      .map((block) => block.text).join(""));
+  });
+}
+
 export default function autoName(pi: ExtensionAPI) {
   let pending: AbortController | undefined;
   let warned = false;
@@ -62,27 +84,9 @@ export default function autoName(pi: ExtensionAPI) {
     const timeout = setTimeout(() => controller.abort(), 15_000);
     timeout.unref();
     try {
-      const models = ctx.modelRegistry.getAvailable();
-      const model = latestHaiku(models) ?? latestLuna(models);
-      if (!model) throw new Error("No authenticated Haiku or Luna model is available. Use /login anthropic or /login openai-codex.");
-
-      const response = await ctx.modelRegistry.streamSimple(model, {
-        systemPrompt: SYSTEM_PROMPT,
-        messages: [{ role: "user", content: titleRequest(prompt), timestamp: Date.now() }],
-      }, {
-        signal: controller.signal,
-        maxTokens: 128,
-        // Reasoning models (Luna) reject requests without a supported reasoning level.
-        ...(model.reasoning ? { reasoning: "low" as const } : {}),
-      }).result();
-
+      const name = await generateTitle(ctx, controller.signal, SYSTEM_PROMPT, titleRequest(prompt));
       if (controller.signal.aborted || pending !== controller ||
           ctx.sessionManager.getSessionId() !== sessionId || pi.getSessionName()?.trim()) return;
-      if (response.stopReason !== "stop") throw new Error(response.errorMessage ?? `${model.name} did not return a complete title.`);
-
-      const name = cleanSessionName(response.content
-        .filter((block) => block.type === "text")
-        .map((block) => block.text).join(""));
       if (name) pi.setSessionName(name);
     } catch (error) {
       if (!controller.signal.aborted && !warned) {
