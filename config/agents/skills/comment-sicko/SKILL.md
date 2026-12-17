@@ -1,5 +1,5 @@
 ---
-name: no-comments
+name: comment-sicko
 description: Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints.
 disable-model-invocation: true
 ---
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Spawn a Comment Sicko (./comment-sicko.md) subagent. Act on accepted findings.
 
-Defer to Comment Sicko's fresh perspective.
+Defer to it's fresh perspective.
 
 ## Scope
 
