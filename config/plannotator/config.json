@@ -17,7 +17,7 @@
     "inputMethod": "pinpoint"
   },
   "inboxTool": {
-    "pi": true
+    "pi": false
   },
   "inboxNotifications": {
     "allowedOrigin": "http://localhost:59274",

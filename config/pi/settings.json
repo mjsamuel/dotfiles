@@ -15,9 +15,7 @@
   ],
   "hideThinkingBlock": true,
   "treeFilterMode": "no-tools",
-  "packages": [
-    "npm:@plannotator/pi-extension"
-  ],
+  "packages": [],
   "showHardwareCursor": true,
   "warnings": {
     "anthropicExtraUsage": false
